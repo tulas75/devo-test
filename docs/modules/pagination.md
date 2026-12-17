@@ -38,12 +38,14 @@ paginate([1, 2, 3], 5, 2)           # []
 
 ### Callers and pitfalls
 
-- There are no callers in the repository yet; the fix is behaviour-compatible everywhere.
-- Behaviour change note: pages previously returned `size - 1` items because the slice end was
-  computed as `start + size - 1`. Any caller that compensated for the short page would now see
-  one more item; no such caller exists today.
+- There are no callers in the repository yet, so the signature and `list[int]` type hints can be
+  treated as the stable public contract for future callers.
+- Every page holds up to `size` items — do not compensate for a shorter page in callers; a short
+  page only occurs at the tail of `items`.
 - Do not add clamping or validation to `paginate` (for example raising on an out-of-range
   `page`); the empty-list behaviour is part of the contract callers rely on.
+- Before changing this module or its tests, read the `pagination-helpers` skill at
+  `.agents/skills/pagination-helpers/SKILL.md`.
 
 ## Testing
 
