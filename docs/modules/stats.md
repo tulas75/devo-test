@@ -8,7 +8,7 @@ module: fixture_app.stats
 ## mean
 
 `mean(values)` returns the arithmetic mean of a list of floats. It divides `sum(values)` by
-`len(values)`, so an empty input currently raises `ZeroDivisionError`.
+`len(values)`, so an empty input returns `0.0`.
 
 ## Testing
 
